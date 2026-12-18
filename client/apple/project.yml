@@ -1,0 +1,121 @@
+name: Oatmeal
+options:
+  bundleIdPrefix: dev.oatmeal
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  Oatmeal-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - Shared
+      - LiveActivity
+      - path: iOS
+    dependencies:
+      - target: OatmealWidgets
+    settings:
+      base:
+        PRODUCT_NAME: Oatmeal
+        PRODUCT_BUNDLE_IDENTIFIER: dev.oatmeal.ios
+        DEVELOPMENT_TEAM: 5JD5JMCAB7
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: iOS/Info.plist
+      properties:
+        CFBundleDisplayName: Oatmeal
+        UILaunchScreen:
+          UIColorName: ""
+        UIViewControllerBasedStatusBarAppearance: true
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        NSSupportsLiveActivities: true
+        NSMicrophoneUsageDescription: Oatmeal records meetings with your microphone.
+        NSCalendarsFullAccessUsageDescription: Oatmeal shows your upcoming meetings so you can start notes for them.
+        NSLocalNetworkUsageDescription: Oatmeal looks for your Oatmeal server on this network.
+        NSBonjourServices: [_oatmeal._tcp]
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+  OatmealWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widgets
+      - LiveActivity
+    settings:
+      base:
+        PRODUCT_NAME: OatmealWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: dev.oatmeal.ios.widgets
+        DEVELOPMENT_TEAM: 5JD5JMCAB7
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Oatmeal
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  Oatmeal-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - Shared
+      - macOS
+    settings:
+      base:
+        PRODUCT_NAME: Oatmeal
+        PRODUCT_BUNDLE_IDENTIFIER: dev.oatmeal.mac
+        ENABLE_HARDENED_RUNTIME: NO
+        # A stable signing identity so macOS remembers the mic / system-audio permission across builds.
+        CODE_SIGN_IDENTITY: "Apple Development"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 5JD5JMCAB7
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: macOS/Info.plist
+      properties:
+        CFBundleDisplayName: Oatmeal
+        LSApplicationCategoryType: public.app-category.productivity
+        NSMicrophoneUsageDescription: Oatmeal records meetings with your microphone.
+        NSAudioCaptureUsageDescription: Oatmeal records the other side of your calls.
+        NSCalendarsFullAccessUsageDescription: Oatmeal shows your upcoming meetings so you can start notes for them.
+        NSLocalNetworkUsageDescription: Oatmeal looks for your Oatmeal server on this network.
+        NSBonjourServices: [_oatmeal._tcp]
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+  OatmealTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: Oatmeal-macOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Oatmeal.app/Contents/MacOS/Oatmeal"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        CODE_SIGN_IDENTITY: "-"
+schemes:
+  Oatmeal-macOS:
+    build:
+      targets:
+        Oatmeal-macOS: all
+        OatmealTests: [test]
+    test:
+      targets: [OatmealTests]
+  Oatmeal-iOS:
+    build:
+      targets:
+        Oatmeal-iOS: all

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Oatmeal</string>
+    <string name="channel_recording">Recording</string>
+    <string name="notification_recording">Recording</string>
+    <string name="channel_meetings">Meetings</string>
+    <string name="nudge_starting_now">Starting now</string>
+    <string name="nudge_start_notes">Start notes</string>
+</resources>
